@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>LaunchPath AI — For SAT Prep Centers</title>
+  <style>
+    :root{
+      --bg:#020617; --bg2:#0b1120;
+      --border:#1f2937; --border-strong:#334155;
+      --text:#e5e7eb; --muted:#94a3b8;
+      --accent:#38bdf8; --accent2:#0ea5e9;
+      --green:#22c55e; --purple:#a78bfa;
+      --radius:20px; --shadow:0 18px 40px rgba(0,0,0,.28);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left,rgba(56,189,248,.16),transparent 28%),
+        radial-gradient(circle at top right,rgba(167,139,250,.12),transparent 22%),
+        linear-gradient(180deg,var(--bg2),var(--bg));
+      min-height:100vh;
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1280px;margin:0 auto;padding:20px 22px 50px}
+
+    /* NAV */
+    .header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 20px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:28px;}
+    .brand{display:flex;gap:12px;align-items:center}
+    .orb{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#bfdbfe 0,transparent 35%),radial-gradient(circle at 70% 75%,#38bdf8 0,transparent 40%),#0f172a;border:1px solid rgba(148,163,184,.45);box-shadow:0 0 22px rgba(56,189,248,.32);}
+    .brand h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0;font-weight:700;}
+    .brand p{font-size:11px;color:var(--muted);margin:2px 0 0}
+    .nav{display:flex;gap:10px;flex-wrap:wrap}
+    .nav a{padding:9px 16px;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(15,23,42,.55);color:#dbeafe;font-size:12px;transition:border-color .15s;}
+    .nav a:hover{border-color:rgba(56,189,248,.6);}
+    .nav a.cta{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#082f49;border-color:rgba(56,189,248,.7);font-weight:700;}
+
+    /* SHARED */
+    .card{background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(11,18,32,.96));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#cbd5e1;background:rgba(8,47,73,.40);border:1px solid rgba(56,189,248,.28);padding:6px 12px;border-radius:999px;margin-bottom:16px;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--border-strong);background:#0f172a;color:var(--text);transition:filter .15s;}
+    .btn:hover{filter:brightness(1.08);}
+    .btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent));color:#082f49;border-color:rgba(56,189,248,.7);}
+    .btn.ghost{background:rgba(15,23,42,.6);color:#dbeafe;border-color:rgba(56,189,248,.3);}
+    .btn.large{padding:14px 30px;font-size:14px;}
+    .section-head{margin-bottom:18px;}
+    .section-head .title{font-size:24px;font-weight:700;margin:0 0 6px;letter-spacing:-.02em;}
+    .section-head .sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0;max-width:760px;}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start;margin-bottom:28px;}
+    .hero-card{padding:36px 32px;}
+    .hero-title{font-size:34px;line-height:1.04;letter-spacing:-.035em;margin:0 0 16px;font-weight:800;}
+    .hero-title span{color:var(--accent);}
+    .hero-sub{font-size:13px;line-height:1.75;color:#cbd5e1;margin:0 0 22px;max-width:600px;}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+    .trust-strip{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #1f2937;}
+    .trust-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;}
+    .trust-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+    /* PARTNER VALUE CARD */
+    .value-card{padding:26px;}
+    .value-card .vc-kicker{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;}
+    .value-card h3{margin:0 0 16px;font-size:18px;font-weight:700;line-height:1.3;}
+    .value-points{display:flex;flex-direction:column;gap:10px;}
+    .vp{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,.72);border:1px solid #1f2937;}
+    .vp-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+    .vp-text strong{display:block;font-size:12px;color:#f3f4f6;margin-bottom:3px;}
+    .vp-text span{font-size:11px;color:var(--muted);line-height:1.55;}
+    .revenue-teaser{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.22);}
+    .revenue-teaser p{margin:0;font-size:12px;color:#a5f3fc;line-height:1.6;}
+    .revenue-teaser strong{color:#fff;}
+
+    /* WHAT CENTERS GET */
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px;}
+    .feature-card{padding:20px;}
+    .feature-card .icon{font-size:24px;margin-bottom:12px;}
+    .feature-card h4{margin:0 0 7px;font-size:13px;font-weight:700;}
+    .feature-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;}
+
+    /* HOW IT WORKS */
+    .how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+    .step{padding:22px;border-radius:20px;background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(11,18,32,.96));border:1px solid var(--border);box-shadow:var(--shadow);}
+    .num{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.38);color:#e0f2fe;font-size:13px;font-weight:800;margin-bottom:14px;}
+    .step h4{margin:0 0 8px;font-size:13px;font-weight:700;}
+    .step p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;}
+
+    /* COMPARISON */
+    .compare-wrap{margin-bottom:28px;}
+    .compare-table-outer{border-radius:18px;border:1px solid #334155;overflow:hidden;background:rgba(15,23,42,.72);}
+    table.compare{width:100%;border-collapse:collapse;font-size:12px;}
+    table.compare thead tr{background:rgba(14,165,233,.18);}
+    table.compare th{padding:13px 16px;border-bottom:1px solid #334155;text-align:left;color:#f8fafc;font-size:11px;letter-spacing:.06em;text-transform:uppercase;}
+    table.compare td{padding:12px 16px;border-bottom:1px solid #1f2937;color:#e5e7eb;vertical-align:top;font-size:12px;}
+    table.compare tr:last-child td{border-bottom:none;}
+    table.compare td:first-child{color:#f3f4f6;font-weight:500;}
+    .check{color:var(--green);font-weight:700;margin-right:5px;}
+    .cross{color:#ef4444;margin-right:5px;}
+
+    /* PARTNERSHIP TERMS */
+    .terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+    .term-card{padding:22px;}
+    .term-card .t-icon{font-size:22px;margin-bottom:12px;}
+    .term-card h4{margin:0 0 8px;font-size:14px;font-weight:700;}
+    .term-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;}
+
+    /* CTA BAND */
+    .cta-band{padding:32px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:28px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(14,165,233,.12),rgba(167,139,250,.08));border:1px solid rgba(56,189,248,.22);box-shadow:var(--shadow);}
+    .cta-band h3{margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-.02em;}
+    .cta-band p{margin:0;color:var(--muted);font-size:12px;line-height:1.65;max-width:580px;}
+
+    /* FORM */
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+    .form-card,.info-card{padding:26px;}
+    .form-card h3,.info-card h3{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:-.02em;}
+    .form-card > p,.info-card > p{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.65;}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .field{display:flex;flex-direction:column;gap:6px;}
+    .field.full{grid-column:1 / -1;}
+    label{font-size:12px;color:#cbd5e1;font-weight:600;}
+    input,select,textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:var(--text);font-size:12px;outline:none;font-family:inherit;transition:border-color .15s;}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(56,189,248,.12);}
+    textarea{min-height:100px;resize:vertical;}
+    .form-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;}
+    .tiny{font-size:11px;color:var(--muted);line-height:1.5;max-width:380px;}
+
+    /* INFO CARD */
+    .info-points{display:flex;flex-direction:column;gap:10px;}
+    .info-point{padding:13px 15px;border-radius:14px;background:rgba(15,23,42,.72);border:1px solid #1f2937;}
+    .info-point strong{display:block;font-size:12px;color:#f3f4f6;margin-bottom:4px;}
+    .info-point span{font-size:11px;color:var(--muted);line-height:1.6;}
+    .info-point.accent-point{border-color:rgba(56,189,248,.28);background:rgba(56,189,248,.06);}
+    .info-point.accent-point strong{color:var(--accent);}
+
+    /* FOOTER */
+    .footer{border-top:1px solid rgba(255,255,255,.06);padding-top:16px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+    @media(max-width:1100px){.hero,.form-grid,.grid-3{grid-template-columns:1fr;}.how{grid-template-columns:repeat(2,1fr);}.terms-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:640px){.wrap{padding:16px;}.hero-title{font-size:26px;}.fields{grid-template-columns:1fr;}.how,.terms-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- NAV -->
+  <header class="header">
+    <div class="brand">
+      <div class="orb"></div>
+      <div>
+        <h1>LaunchPath AI</h1>
+        <p>For SAT prep centers</p>
+      </div>
+    </div>
+    <nav class="nav">
+        <a href="index.html" style="padding:9px 16px;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(15,23,42,.55);color:#dbeafe;font-size:12px;">← Home</a>
+      <a href="#what-you-get">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#partnership">Partnership terms</a>
+      <a href="#request">Request Demo</a>
+      <a href="#request" class="cta">Partner Inquiry →</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="card hero-card">
+      <div class="eyebrow">✦ Strategic Partner Program</div>
+      <h2 class="hero-title">Your students deserve more<br>than a score. <span>Give it to them.</span></h2>
+      <p class="hero-sub">
+        LaunchPath AI is a full college-readiness platform built to sit alongside your SAT prep program —
+        extending the student journey, deepening family loyalty, and giving your center a meaningful edge
+        over competitors who stop at test prep.
+      </p>
+      <div class="hero-actions">
+        <a href="#request" class="btn primary large">Request a Private Demo</a>
+        <a href="#what-you-get" class="btn ghost">See what's included</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item"><div class="trust-dot"></div>No setup cost to your center</div>
+        <div class="trust-item"><div class="trust-dot"></div>LaunchPath handles all billing</div>
+        <div class="trust-item"><div class="trust-dot"></div>Passive revenue share included</div>
+        <div class="trust-item"><div class="trust-dot"></div>Cancel anytime, no minimums</div>
+      </div>
+    </div>
+
+    <div class="card value-card">
+      <div class="vc-kicker">Why this works for your center</div>
+      <h3>Extend the relationship.<br>Increase the lifetime value of every student.</h3>
+      <div class="value-points">
+        <div class="vp">
+          <div class="vp-icon">🔗</div>
+          <div class="vp-text">
+            <strong>Stay relevant beyond test day</strong>
+            <span>Most centers lose contact the moment a student gets their score. LaunchPath gives families a reason to stay connected with your program through college applications.</span>
+          </div>
+        </div>
+        <div class="vp">
+          <div class="vp-icon">🏆</div>
+          <div class="vp-text">
+            <strong>Differentiate from every competitor</strong>
+            <span>No other SAT prep center in your market can offer a full AI college-readiness platform. It becomes a meaningful part of your pitch to families.</span>
+          </div>
+        </div>
+        <div class="vp">
+          <div class="vp-icon">📈</div>
+          <div class="vp-text">
+            <strong>Generate passive revenue</strong>
+            <span>Partners earn a meaningful revenue share on every active student — automatically. Details are shared during your demo call.</span>
+          </div>
+        </div>
+      </div>
+      <div class="revenue-teaser">
+        <p><strong>Interested in the revenue model?</strong> We walk through exact numbers, split percentages, and payout structure during the demo. No surprises — just a straightforward conversation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT CENTERS GET -->
+  <div class="section-head" id="what-you-get">
+    <div class="title">Everything your students get — branded as part of your program</div>
+    <p class="sub">Six tools that work together as one unified college-readiness platform. You offer it. We build and support it.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card feature-card">
+      <div class="icon">🎯</div>
+      <h4>College Match + Scattergrams</h4>
+      <p>Students build a balanced Safety, Target, and Reach list using their actual GPA and test scores against 100 top colleges. Backed by real admissions data, not guesswork.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="icon">✍️</div>
+      <h4>AI Essay Studio</h4>
+      <p>Step-by-step coaching from brainstorm to final draft — preserving the student's own voice. Families see your center as a full college partner, not just an SAT vendor.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="icon">💰</div>
+      <h4>ROI + Financial Fit Calculator</h4>
+      <p>5-year earnings projections and side-by-side cost comparisons. Gives families a reason to keep engaging with your center long after score prep would normally end.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="icon">📊</div>
+      <h4>Scattergram Analysis</h4>
+      <p>Visual admission outcome data by GPA and SAT — students see exactly where they stand relative to admitted students at any of 100 top colleges.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="icon">📱</div>
+      <h4>Social Media Studio</h4>
+      <p>Students craft branded college announcement posts for TikTok, Instagram, and LinkedIn. Organic visibility for your center every time they share an acceptance.</p>
+    </div>
+    <div class="card feature-card">
+      <div class="icon">🖥️</div>
+      <h4>Partner Dashboard</h4>
+      <p>Traffic-light engagement tracking across your entire student roster. See who's active, who needs a nudge, and who's at risk — before a parent calls asking why.</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-head" id="how">
+    <div class="title">Simple from day one</div>
+    <p class="sub">No technical setup. No new software to manage. Four steps from inquiry to active partnership.</p>
+  </div>
+  <div class="how" style="margin-bottom:28px;">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>Request a private demo</h4>
+      <p>Fill out the inquiry form below. We schedule a 20-minute call — just your center, no group webinars, no pressure.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>We walk through everything</h4>
+      <p>Student experience, partner dashboard, revenue model, and onboarding process. You ask questions. We answer them directly.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>Your center goes live</h4>
+      <p>We set up your account and generate a branded tracking link tied to your center. Typically done within 48 hours of your decision.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h4>Share it. That's it.</h4>
+      <p>Send the link to your students and families — by text, email, or in your onboarding packet. LaunchPath handles the rest.</p>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="compare-wrap">
+    <div class="section-head">
+      <div class="title">What families currently use vs. what you can now offer</div>
+      <p class="sub">Most students are cobbling together free tools, school-controlled platforms, and outdated advice. You can change that.</p>
+    </div>
+    <div class="compare-table-outer">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>LaunchPath AI</th>
+            <th>Naviance (school tool)</th>
+            <th>DIY (free tools)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>College matching with live data</td>
+            <td><span class="check">✓</span>100 top colleges, real bands</td>
+            <td>School-dependent, often outdated</td>
+            <td>Manual research, unreliable</td>
+          </tr>
+          <tr>
+            <td>AI essay coaching</td>
+            <td><span class="check">✓</span>Step-by-step, voice-preserving</td>
+            <td><span class="cross">✗</span>Not available</td>
+            <td>ChatGPT with no guardrails</td>
+          </tr>
+          <tr>
+            <td>Financial ROI analysis</td>
+            <td><span class="check">✓</span>5-year earnings projections</td>
+            <td><span class="cross">✗</span>Not available</td>
+            <td><span class="cross">✗</span>Not available</td>
+          </tr>
+          <tr>
+            <td>Scattergram admission data</td>
+            <td><span class="check">✓</span>Included for all 100 colleges</td>
+            <td>Limited to enrolled schools only</td>
+            <td><span class="cross">✗</span>Not available</td>
+          </tr>
+          <tr>
+            <td>Student progress visibility for center</td>
+            <td><span class="check">✓</span>Traffic-light partner dashboard</td>
+            <td><span class="cross">✗</span>No access for prep centers</td>
+            <td><span class="cross">✗</span>Not available</td>
+          </tr>
+          <tr>
+            <td>Revenue for your center</td>
+            <td><span class="check">✓</span>Passive share per active student</td>
+            <td><span class="cross">✗</span>None</td>
+            <td><span class="cross">✗</span>None</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PARTNERSHIP TERMS -->
+  <div class="section-head" id="partnership">
+    <div class="title">What the partnership looks like</div>
+    <p class="sub">Straightforward terms. No surprises. Built to work for centers of any size.</p>
+  </div>
+  <div class="terms-grid" style="margin-bottom:28px;">
+    <div class="card term-card">
+      <div class="t-icon">💼</div>
+      <h4>No cost to your center</h4>
+      <p>There is no fee to join the LaunchPath partner program. You earn from it — you don't pay into it. Students subscribe directly and your share is tracked automatically.</p>
+    </div>
+    <div class="card term-card">
+      <div class="t-icon">💳</div>
+      <h4>We handle all billing</h4>
+      <p>LaunchPath processes all student subscriptions, manages renewals, and handles support. Your center never touches a payment. Revenue is reported in your dashboard in real time.</p>
+    </div>
+    <div class="card term-card">
+      <div class="t-icon">📋</div>
+      <h4>No contracts or minimums</h4>
+      <p>Month-to-month partnership. No minimum student count. No lock-in period. If it doesn't work for your program at any point, you can exit cleanly — no penalty.</p>
+    </div>
+    <div class="card term-card">
+      <div class="t-icon">🤝</div>
+      <h4>Revenue share on every student</h4>
+      <p>Partners earn a meaningful share on every active student in their program. Exact percentages and payout structure are covered transparently during your demo call.</p>
+    </div>
+    <div class="card term-card">
+      <div class="t-icon">⚡</div>
+      <h4>Live in 48 hours</h4>
+      <p>From decision to active partnership typically takes under 48 hours. We set up your account, generate your tracking link, and provide an onboarding one-pager for your team.</p>
+    </div>
+    <div class="card term-card">
+      <div class="t-icon">🛠️</div>
+      <h4>Full platform support included</h4>
+      <p>All student support, platform updates, and technical issues are handled by LaunchPath. Your center's only job is to share the link and benefit from the relationship.</p>
+    </div>
+  </div>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div>
+      <h3>Ready to extend what your center offers?</h3>
+      <p>Request a private 20-minute demo. We'll walk through the full student experience, your partner dashboard, and the revenue model — no commitment required. Most centers go live within 48 hours of their first call.</p>
+    </div>
+    <a href="#request" class="btn primary large">Request Partner Demo →</a>
+  </div>
+
+  <!-- FORM + INFO -->
+  <div class="form-grid" id="request">
+    <div class="card form-card">
+      <h3>Request demo access</h3>
+      <p>Tell us about your center. We'll set up a private walkthrough — no group sessions, no pressure, no commitment required.</p>
+      <form>
+        <div class="fields">
+          <div class="field">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name"/>
+          </div>
+          <div class="field">
+            <label>Center Name</label>
+            <input type="text" placeholder="Prep center name"/>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" placeholder="City, State"/>
+          </div>
+          <div class="field">
+            <label>Active Students</label>
+            <select>
+              <option value="">Select range</option>
+              <option>1–50</option>
+              <option>51–150</option>
+              <option>151–300</option>
+              <option>300+</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Email</label>
+            <input type="email" placeholder="name@yourcenter.com"/>
+          </div>
+          <div class="field full">
+            <label>What would you most like to see in the demo?</label>
+            <textarea placeholder="e.g. student dashboard, revenue model, essay tools, college matching..."></textarea>
+          </div>
+        </div>
+        <div class="form-foot">
+          <div class="tiny">Partner inquiries go directly to our partnerships team — separate from the student-facing site. We respond within one business day.</div>
+          <button class="btn primary" type="button">Request Demo Access →</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card info-card">
+      <h3>What to expect</h3>
+      <p>A direct, no-pressure conversation with someone who knows the product and the business model inside out.</p>
+      <div class="info-points">
+        <div class="info-point">
+          <strong>20-minute private walkthrough</strong>
+          <span>We cover the full student experience, your partner dashboard, and the revenue model. You ask any question you want. We answer directly.</span>
+        </div>
+        <div class="info-point">
+          <strong>Transparent revenue conversation</strong>
+          <span>We walk through exact numbers, how the split works, how tracking is handled, and what you can expect based on your student volume. No vagueness.</span>
+        </div>
+        <div class="info-point">
+          <strong>Setup in 48 hours if you're ready</strong>
+          <span>If you decide to move forward, your center account is created, your link is generated, and we provide a simple one-pager to share with your team.</span>
+        </div>
+        <div class="info-point">
+          <strong>No obligation, no follow-up pressure</strong>
+          <span>If it's not the right fit for your program, we'll tell you honestly. We'd rather have the right partners than a long list of inactive ones.</span>
+        </div>
+        <div class="info-point accent-point">
+          <strong>This is a private page</strong>
+          <span>This partner page is not linked from the main student-facing site. It's built exclusively for SAT prep center conversations.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>© 2026 LaunchPath AI. All rights reserved.</span>
+    <div style="display:flex;gap:20px;">
+      <span>Partner program inquiries: hello@launchpathai.com</span>
+      <a href="index.html" style="color:var(--muted);">Student site →</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
